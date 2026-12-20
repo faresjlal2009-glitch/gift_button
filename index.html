@@ -3,89 +3,515 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071b17">
+<meta name="theme-color" content="#050f0d">
 <title>هدية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
+:root{
+  color-scheme:dark;
+  --gold:#f6d365;
+  --gold-soft:rgba(246,211,101,.45);
+  --gold-glow:rgba(255,215,90,.65);
+  --emerald:#1f7452;
+  --emerald-bright:#39a075;
+}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:'Reem Kufi','Noto Kufi Arabic',Tahoma,Arial,sans-serif;
+}
 body{
- min-height:100svh;display:grid;place-items:center;overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 42%,rgba(31,116,82,.28),transparent 48%),
- radial-gradient(circle at 12% 18%,rgba(196,164,91,.10),transparent 22%),
- linear-gradient(145deg,#06130f,#0a241c 55%,#06130f);
- color:#f5f0df;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(24,104,76,.32),transparent 52%),
+    radial-gradient(circle at 14% 20%,rgba(246,211,101,.14),transparent 26%),
+    radial-gradient(circle at 86% 78%,rgba(57,160,117,.14),transparent 30%),
+    linear-gradient(150deg,#030b09 0%,#071c16 48%,#030b09 100%);
+  color:#f8f2df;
+  position:relative;
 }
-body:before,body:after{content:"";position:fixed;inset:14px;border:1px solid rgba(208,180,111,.16);pointer-events:none}
-body:after{inset:23px;border-color:rgba(208,180,111,.08)}
-.ornament{position:fixed;inset:0;pointer-events:none;opacity:.18;
- background-image:radial-gradient(circle,rgba(218,190,120,.8) 1px,transparent 1.5px);
- background-size:42px 42px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-main{width:min(90vw,440px);text-align:center;position:relative;z-index:1;padding:34px 18px}
-h1{font-size:clamp(23px,6vw,31px);font-weight:700;letter-spacing:.1px;margin:0 0 34px;color:#f4e8c6;text-shadow:0 0 22px rgba(214,183,112,.2)}
+
+/* Ambient pulsing background orbs */
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(70px);
+  pointer-events:none;
+  z-index:0;
+  animation:orbFloat 10s ease-in-out infinite alternate;
+}
+.orb-1{
+  width:280px;height:280px;
+  top:-60px;right:-40px;
+  background:rgba(246,211,101,.16);
+}
+.orb-2{
+  width:320px;height:320px;
+  bottom:-90px;left:-60px;
+  background:rgba(31,116,82,.26);
+  animation-delay:-4s;
+}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1);opacity:.65}
+  100%{transform:translate(24px,-18px) scale(1.16);opacity:1}
+}
+
+/* Twinkling stars & falling yellow shooting stars canvas */
+#skyCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Double glowing animated border frame */
+.frame-outer,.frame-inner{
+  position:fixed;
+  pointer-events:none;
+  z-index:1;
+}
+.frame-outer{
+  inset:14px;
+  border:1px solid rgba(246,211,101,.28);
+  box-shadow:0 0 22px rgba(246,211,101,.08),inset 0 0 22px rgba(246,211,101,.06);
+  animation:frameGlow 4s ease-in-out infinite alternate;
+}
+.frame-inner{
+  inset:24px;
+  border:1px solid rgba(246,211,101,.14);
+  animation:frameGlow 4s ease-in-out infinite alternate-reverse;
+}
+@keyframes frameGlow{
+  0%{border-color:rgba(246,211,101,.16);box-shadow:0 0 12px rgba(246,211,101,.05)}
+  100%{border-color:rgba(246,211,101,.48);box-shadow:0 0 28px rgba(246,211,101,.18),inset 0 0 16px rgba(246,211,101,.09)}
+}
+
+/* Main glass card with continuous floating motion & light sweep */
+main{
+  width:min(90vw,460px);
+  text-align:center;
+  position:relative;
+  z-index:2;
+  padding:42px 26px;
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(8,30,24,.72),rgba(4,16,13,.82));
+  border:1px solid rgba(246,211,101,.28);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.55),
+    0 0 36px rgba(246,211,101,.12),
+    inset 0 1px 0 rgba(255,243,200,.22);
+  overflow:hidden;
+  animation:cardFloat 6s ease-in-out infinite,cardBorderPulse 4.5s ease-in-out infinite alternate;
+}
+main::before{
+  content:"";
+  position:absolute;
+  top:-60%;
+  left:-60%;
+  width:220%;
+  height:220%;
+  background:linear-gradient(120deg,transparent 40%,rgba(255,232,140,.11) 50%,transparent 60%);
+  transform:rotate(25deg);
+  animation:lightSweep 7s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes cardBorderPulse{
+  0%{box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 24px rgba(246,211,101,.10),inset 0 1px 0 rgba(255,243,200,.18)}
+  100%{box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 46px rgba(246,211,101,.26),inset 0 1px 0 rgba(255,243,200,.34)}
+}
+@keyframes lightSweep{
+  0%{transform:translateX(-45%) rotate(25deg)}
+  55%,100%{transform:translateX(45%) rotate(25deg)}
+}
+
+/* Shimmering Kufic heading */
+h1{
+  font-family:'Reem Kufi','Noto Kufi Arabic',sans-serif;
+  font-size:clamp(26px,6.8vw,36px);
+  font-weight:700;
+  line-height:1.5;
+  margin:0 0 34px;
+  position:relative;
+  z-index:1;
+  background:linear-gradient(90deg,#fff3c4 0%,#f6d365 30%,#ffffff 50%,#f6d365 70%,#fff3c4 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 16px rgba(246,211,101,.42));
+  animation:titleShimmer 4.2s linear infinite,titleFloat 3.6s ease-in-out infinite;
+  transition:opacity .45s ease,transform .45s ease;
+}
+h1.hide{
+  opacity:0;
+  transform:translateY(-14px) scale(.92);
+  pointer-events:none;
+}
+@keyframes titleShimmer{
+  to{background-position:220% center}
+}
+@keyframes titleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+
+/* Glowing play button with rotating halo & pulse */
 .play{
- width:164px;height:164px;border-radius:50%;border:1px solid rgba(238,213,154,.8);
- color:#f7edcf;cursor:pointer;position:relative;
- background:radial-gradient(circle at 35% 28%,#397b5b,#145039 58%,#0b3023);
- box-shadow:0 0 0 9px rgba(205,174,105,.055),0 0 38px rgba(45,145,98,.28),inset 0 2px 18px rgba(255,255,255,.12);
- transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
- -webkit-tap-highlight-color:transparent;
+  width:168px;
+  height:168px;
+  border-radius:50%;
+  border:2px solid rgba(255,226,130,.9);
+  color:#fff6d6;
+  cursor:pointer;
+  position:relative;
+  z-index:1;
+  margin:0 auto;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 35% 28%,#43966e,#145039 58%,#09261b);
+  box-shadow:
+    0 0 0 10px rgba(246,211,101,.08),
+    0 0 42px rgba(246,211,101,.32),
+    0 0 70px rgba(57,160,117,.36),
+    inset 0 2px 20px rgba(255,245,200,.25);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease,opacity .45s ease;
+  -webkit-tap-highlight-color:transparent;
+  animation:btnPulse 2.8s ease-in-out infinite;
 }
-.play:before{content:"";position:absolute;inset:-13px;border:1px solid rgba(218,190,120,.25);border-radius:50%;animation:ring 3.2s ease-in-out infinite}
-.play:after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,239,196,.16);border-radius:50%}
-.play:active{transform:scale(.96)}
-.play:hover{filter:brightness(1.12);box-shadow:0 0 0 10px rgba(205,174,105,.07),0 0 52px rgba(45,145,98,.4),inset 0 2px 18px rgba(255,255,255,.15)}
-.symbol{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;height:100%}
-.bar{width:5px;border-radius:8px;background:#f1dfb0;box-shadow:0 0 9px rgba(241,223,176,.45);height:22px}
-.bar:nth-child(2),.bar:nth-child(4){height:37px}.bar:nth-child(3){height:51px}
-.play.playing .bar{animation:wave .75s ease-in-out infinite alternate}
-.play.playing .bar:nth-child(2){animation-delay:.15s}.play.playing .bar:nth-child(3){animation-delay:.3s}.play.playing .bar:nth-child(4){animation-delay:.45s}
-.hint{margin-top:25px;font-size:13px;color:rgba(241,230,199,.58);min-height:18px}
-@keyframes ring{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.06);opacity:1}}
-@keyframes wave{from{transform:scaleY(.55)}to{transform:scaleY(1.2)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.play::before{
+  content:"";
+  position:absolute;
+  inset:-15px;
+  border:1.5px dashed rgba(246,211,101,.62);
+  border-radius:50%;
+  animation:ringSpin 12s linear infinite,ringPulse 3s ease-in-out infinite;
+}
+.play::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid rgba(255,239,196,.28);
+  border-radius:50%;
+  animation:innerGlow 2.4s ease-in-out infinite alternate;
+}
+.play:hover{
+  filter:brightness(1.14);
+  transform:scale(1.06);
+  box-shadow:
+    0 0 0 14px rgba(246,211,101,.12),
+    0 0 60px rgba(246,211,101,.5),
+    0 0 90px rgba(57,160,117,.45),
+    inset 0 2px 22px rgba(255,245,200,.32);
+}
+.play:active{
+  transform:scale(.95);
+}
+@keyframes btnPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 10px rgba(246,211,101,.08),0 0 38px rgba(246,211,101,.28),0 0 60px rgba(57,160,117,.3),inset 0 2px 20px rgba(255,245,200,.22)}
+  50%{transform:scale(1.035);box-shadow:0 0 0 14px rgba(246,211,101,.14),0 0 58px rgba(246,211,101,.48),0 0 85px rgba(57,160,117,.48),inset 0 2px 24px rgba(255,245,200,.34)}
+}
+@keyframes ringSpin{
+  to{transform:rotate(360deg)}
+}
+@keyframes ringPulse{
+  0%,100%{opacity:.5}
+  50%{opacity:1}
+}
+@keyframes innerGlow{
+  0%{border-color:rgba(255,239,196,.18)}
+  100%{border-color:rgba(255,226,130,.58)}
+}
+
+/* Equalizer bars with continuous gentle motion & glow */
+.symbol{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:100%;
+}
+.bar{
+  width:6px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#fff7d6,#f6d365);
+  box-shadow:0 0 12px rgba(246,211,101,.75);
+  height:24px;
+  animation:idleWave 1.8s ease-in-out infinite alternate;
+}
+.bar:nth-child(2),.bar:nth-child(4){height:40px;animation-delay:.2s}
+.bar:nth-child(3){height:56px;animation-delay:.4s}
+.bar:nth-child(5){animation-delay:.6s}
+@keyframes idleWave{
+  from{transform:scaleY(.72);opacity:.82}
+  to{transform:scaleY(1.12);opacity:1}
+}
+.play.playing .bar{
+  animation:wave .65s ease-in-out infinite alternate;
+}
+@keyframes wave{
+  from{transform:scaleY(.45)}
+  to{transform:scaleY(1.25)}
+}
+
+.hint{
+  margin-top:24px;
+  font-size:14px;
+  font-family:'Noto Kufi Arabic',sans-serif;
+  color:rgba(255,238,190,.82);
+  min-height:20px;
+  position:relative;
+  z-index:1;
+  text-shadow:0 0 12px rgba(246,211,101,.28);
+}
+
+/* Post-click blessing message */
+.after-message{
+  display:none;
+  position:relative;
+  z-index:1;
+  margin-top:8px;
+  opacity:0;
+  transform:translateY(16px) scale(.94);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1);
+}
+.after-message.show{
+  display:block;
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.after-text{
+  font-family:'Reem Kufi','Noto Kufi Arabic',sans-serif;
+  font-size:clamp(22px,5.8vw,30px);
+  font-weight:700;
+  line-height:1.7;
+  margin-bottom:14px;
+  background:linear-gradient(90deg,#fff3c4,#f6d365,#ffffff,#f6d365,#fff3c4);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 16px rgba(246,211,101,.5));
+  animation:titleShimmer 3.8s linear infinite,afterPulse 2.8s ease-in-out infinite;
+}
+@keyframes afterPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.03)}
+}
+.cap-face{
+  font-size:48px;
+  display:inline-block;
+  filter:drop-shadow(0 0 18px rgba(246,211,101,.65));
+  animation:emojiBounce 2.2s ease-in-out infinite;
+}
+@keyframes emojiBounce{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-8px) rotate(4deg)}
+}
+
+/* Utility */
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<div class="ornament" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+<canvas id="skyCanvas" aria-hidden="true"></canvas>
+<div class="frame-outer" aria-hidden="true"></div>
+<div class="frame-inner" aria-hidden="true"></div>
+
 <main>
- <h1>اضغط واستلم هديتك</h1>
- <button class="play" id="playButton" type="button" aria-label="تشغيل التسجيل">
-  <span class="symbol" aria-hidden="true"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></span>
- </button>
- <div class="hint" id="hint" aria-live="polite"></div>
- <section class="after-message" id="afterMessage" aria-live="polite">
-  <div class="after-text">متنساش تصلي علي النبي وتبعتو لحبايبك</div>
-  <div class="cap-face" role="img" aria-label="وجه مبتسم يغمز ويرتدي طاقية">😊</div>
- </section>
+  <h1 id="mainTitle">اضغط واستلم هديتك</h1>
+  <button class="play" id="playButton" type="button" aria-label="تشغيل التسجيل">
+    <span class="symbol" aria-hidden="true">
+      <i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i>
+    </span>
+  </button>
+  <div class="hint" id="hint" aria-live="polite"></div>
+  <section class="after-message" id="afterMessage" aria-live="polite">
+    <div class="after-text">متنساش تصلي علي النبي وتبعتو لحبايبك</div>
+    <div class="cap-face" role="img" aria-label="وجه مبتسم">😊</div>
+  </section>
 </main>
+
 <video id="recording" preload="auto" playsinline hidden>
- <source src="gift-recording.mp4" type="video/mp4">
+  <source src="gift-recording.mp4" type="video/mp4">
 </video>
+
 <script>
-const button=document.getElementById('playButton');
-const recording=document.getElementById('recording');
-const hint=document.getElementById('hint');
-button.addEventListener('click',async()=>{
- try{
-  if(recording.paused){
-   await recording.play();
-   button.classList.add('playing');
-   button.hidden=true;
-   hint.textContent='';
-   document.getElementById('afterMessage').classList.add('show');
-  }else{
-   recording.pause();
-   button.classList.remove('playing');
+// === Gift Playback Logic ===
+const button = document.getElementById('playButton');
+const mainTitle = document.getElementById('mainTitle');
+const recording = document.getElementById('recording');
+const hint = document.getElementById('hint');
+const afterMessage = document.getElementById('afterMessage');
+
+button.addEventListener('click', async () => {
+  try {
+    if (recording.paused) {
+      await recording.play();
+      button.classList.add('playing');
+      mainTitle.classList.add('hide');
+      hint.textContent = '';
+      // Launch celebratory burst of yellow shooting stars
+      spawnBurst(6);
+      setTimeout(() => {
+        mainTitle.hidden = true;
+        button.hidden = true;
+        afterMessage.classList.add('show');
+      }, 320);
+    } else {
+      recording.pause();
+      button.classList.remove('playing');
+    }
+  } catch (e) {
+    hint.textContent = 'تعذّر تشغيل التسجيل. تأكد من وجود ملف gift-recording.mp4 بجانب الصفحة.';
   }
- }catch(e){
-  hint.textContent='تعذّر تشغيل التسجيل. تأكد من وجود ملف الصوت بجانب الصفحة.';
- }
 });
-recording.addEventListener('ended',()=>{
- button.classList.remove('playing');
+
+recording.addEventListener('ended', () => {
+  button.classList.remove('playing');
 });
+
+// === Twinkling Stars & Falling Yellow Shooting Stars Canvas ===
+const canvas = document.getElementById('skyCanvas');
+const ctx = canvas.getContext('2d');
+let width = 0, height = 0;
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Twinkling stars
+const stars = Array.from({ length: 130 }, () => ({
+  x: Math.random() * width,
+  y: Math.random() * height,
+  r: Math.random() * 1.9 + 0.4,
+  alpha: Math.random(),
+  speed: Math.random() * 0.025 + 0.008,
+  dir: Math.random() > 0.5 ? 1 : -1,
+  gold: Math.random() > 0.42
+}));
+
+// Falling yellow shooting stars (شهب متساقطة باللون الأصفر)
+const meteors = [];
+function createMeteor(burst = false) {
+  const startX = burst ? Math.random() * width : Math.random() * (width * 1.15);
+  const startY = burst ? Math.random() * (height * 0.35) : -30 - Math.random() * 120;
+  const speed = 7 + Math.random() * 7;
+  const angle = (Math.PI * 0.68) + (Math.random() - 0.5) * 0.18; // diagonal down-left
+  return {
+    x: startX,
+    y: startY,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    len: 75 + Math.random() * 95,
+    size: 1.6 + Math.random() * 1.6,
+    life: 1,
+    decay: 0.012 + Math.random() * 0.012
+  };
+}
+
+function spawnBurst(count) {
+  for (let i = 0; i < count; i++) {
+    meteors.push(createMeteor(true));
+  }
+}
+
+let meteorTimer = 0;
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+
+  // Draw twinkling stars
+  for (const s of stars) {
+    s.alpha += s.speed * s.dir;
+    if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+    if (s.alpha <= 0.12) { s.alpha = 0.12; s.dir = 1; }
+
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    if (s.gold) {
+      ctx.fillStyle = `rgba(255, 224, 115, ${s.alpha})`;
+      ctx.shadowColor = 'rgba(255, 215, 70, 0.85)';
+      ctx.shadowBlur = 8;
+    } else {
+      ctx.fillStyle = `rgba(255, 250, 232, ${s.alpha})`;
+      ctx.shadowColor = 'rgba(255, 250, 220, 0.55)';
+      ctx.shadowBlur = 5;
+    }
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+
+  // Spawn yellow shooting stars regularly
+  meteorTimer++;
+  if (meteorTimer > 42 && meteors.length < 7) {
+    meteors.push(createMeteor(false));
+    meteorTimer = Math.floor(Math.random() * 20);
+  }
+
+  // Draw & update yellow shooting stars
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    const tailX = m.x - (m.vx / Math.hypot(m.vx, m.vy)) * m.len;
+    const tailY = m.y - (m.vy / Math.hypot(m.vx, m.vy)) * m.len;
+
+    const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+    grad.addColorStop(0, `rgba(255, 240, 120, ${m.life})`);
+    grad.addColorStop(0.35, `rgba(255, 210, 50, ${m.life * 0.75})`);
+    grad.addColorStop(1, 'rgba(255, 195, 20, 0)');
+
+    ctx.beginPath();
+    ctx.moveTo(m.x, m.y);
+    ctx.lineTo(tailX, tailY);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = m.size;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Glowing yellow meteor head
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.size * 1.15, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 248, 185, ${m.life})`;
+    ctx.shadowColor = 'rgba(255, 215, 0, 0.95)';
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    m.x += m.vx;
+    m.y += m.vy;
+    m.life -= m.decay;
+
+    if (m.life <= 0 || m.x < -150 || m.y > height + 150) {
+      meteors.splice(i, 1);
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+animate();
 </script>
 </body>
 </html>
